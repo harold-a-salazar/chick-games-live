@@ -1794,7 +1794,7 @@ if (window.CG_ROLE !== 'viewer') {
       return;
     }
     ready = false;
-    if (!ADMIN_PASSWORD || ADMIN_PASSWORD === 'PASTE_PASSWORD_HERE') return status('nopass');
+    if (!ADMIN_PASSWORD || ADMIN_PASSWORD === '101196') return status('nopass');
     try { await signInWithEmailAndPassword(auth, ADMIN_EMAIL, ADMIN_PASSWORD); }
     catch (e) { status('err', 'sign-in failed: ' + (e.code || e.message)); }
   });
