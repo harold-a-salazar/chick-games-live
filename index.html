@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Chick Games Live</title>
 <script>window.CG_ROLE = 'viewer'; window.CG_HEADS = 'https://harold-a-salazar.github.io/chick-egg-raffle/heads/';</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -336,6 +336,12 @@
   body.viewer .grid{grid-template-columns:repeat(auto-fill,minmax(92px,1fr));width:100%}
   .lheads .empty{grid-column:1/-1;text-align:left}
   body.viewer .sum-item svg{height:100px}
+  /* phones: fit the visible screen (not behind the browser toolbar / home bar) */
+  html.viewer, html.viewer body{height:100%;min-height:0}
+  body.viewer .view{height:100vh;height:100dvh;padding-bottom:env(safe-area-inset-bottom)}
+  body.viewer #wait{padding-bottom:calc(24px + env(safe-area-inset-bottom))}
+  body.viewer main{padding-bottom:10px}
+  body.viewer .nest{margin-bottom:6px}
 </style>
 </head>
 <body>
@@ -1736,7 +1742,7 @@ async function tryUnlock(){
 $('pinBtn').onclick = tryUnlock;
 $('pinIn').addEventListener('keydown', e => { if (e.key === 'Enter') tryUnlock(); $('pinMsg').textContent = ''; });
 
-if (VIEWER) { document.body.classList.add('viewer'); $('lockSub').textContent = 'Enter the PIN to watch live'; $('lockTitle').innerHTML = 'Chick <span>Games</span> Live 🔒'; }
+if (VIEWER) { document.documentElement.classList.add('viewer'); document.body.classList.add('viewer'); $('lockSub').textContent = 'Enter the PIN to watch live'; $('lockTitle').innerHTML = 'Chick <span>Games</span> Live 🔒'; }
 if (isUnlocked()) afterUnlock();
 else { $('lock').classList.add('on'); setTimeout(() => $('pinIn').focus(), 100); }
 </script>
@@ -1794,7 +1800,7 @@ if (window.CG_ROLE !== 'viewer') {
       return;
     }
     ready = false;
-    if (!ADMIN_PASSWORD || ADMIN_PASSWORD === '101196') return status('nopass');
+    if (!ADMIN_PASSWORD || ADMIN_PASSWORD === 'PASTE_PASSWORD_HERE') return status('nopass');
     try { await signInWithEmailAndPassword(auth, ADMIN_EMAIL, ADMIN_PASSWORD); }
     catch (e) { status('err', 'sign-in failed: ' + (e.code || e.message)); }
   });
